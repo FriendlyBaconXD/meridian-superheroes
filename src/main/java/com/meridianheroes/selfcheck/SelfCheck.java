@@ -6,6 +6,8 @@ import com.meridianheroes.block.HeroArchiveBlockEntity;
 import com.meridianheroes.block.ModBlocks;
 import com.meridianheroes.event.SurgeEvents;
 import com.meridianheroes.item.ModItems;
+import com.meridianheroes.suit.SuitData;
+import com.meridianheroes.suit.SuitRegistry;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -93,6 +95,12 @@ public final class SelfCheck {
         fake.setData(ModAttachments.SURGE.get(), SurgeEvents.MAX_SURGE);
         check("surge is capped at the maximum",
                 SurgeEvents.tickSurge(fake) == SurgeEvents.MAX_SURGE);
+
+        // 4. Data-driven suit registry (data/meridianheroes/suits/*.json)
+        SuitData rook = SuitRegistry.get(MeridianHeroes.id("rook"));
+        check("suit registry loaded the Rook suit",
+                rook != null && rook.tier() == 2 && rook.powers().size() == 2);
+        check("suit registry has exactly one built-in suit", SuitRegistry.all().size() == 1);
 
         LOGGER.info("MERIDIAN SELF-CHECK: {}/{} checks passed", passed, total);
         LOGGER.info("MERIDIAN SELF-CHECK: {}", FAILURES.isEmpty() ? "PASSED" : "FAILED");
